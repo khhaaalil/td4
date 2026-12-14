@@ -1,3 +1,4 @@
+from random import random
 import numpy as np
 from PIL import Image
 import matplotlib.pyplot as plt
@@ -7,15 +8,26 @@ DEFAULT_WIDTH = 500
 DEFAULT_HEIGHT = 500
 NB_VILLE = 21
 
+# Classe Data pour représenter les données
+class Data:
+    def __init(self, name="", a=0, b=0 ):
+        self.name = name
+        self.a = a
+        self.b = b
+
 # Classe Point pour représenter les villes
-
-
 class Point:
     def __init__(self, name="", x=0, y=0):
         self.name = name
         self.x = x
         self.y = y
 
+#Classe neurone pour représenter les neurones
+class Neuron:
+    def __init__(self, name="", w1=0, w2=0):
+        self.name = name
+        self.w1 = w1
+        self.w2 = w2
 
 # Liste de Points pour les villes
 ville = []
@@ -98,18 +110,38 @@ def display_khonen(image_data, cities):
     plt.axis("off")  # Cache les axes
 
 
-def InitialiseSet():
-    None
-# A faire
+def CreateNeuronSet():
+    neuron_set = []
+    for i in range(20):
+        neuron_set.append(Neuron())
+    return neuron_set
 
 
-def SortData():
-    None
+
+
+#creation tableau de 20 Data
+def CreateDataSet():
+    dataset = []
+    for i in range(20):
+        dataset.append(Data())
+    return dataset
+
+
+def InitialiseSet(dataset):
 # A faire
+    for i in range(len(dataset)):
+        dataset[i] = Data(name=f"Data_{i}", a=random.randint(0, 200), b=random.randint(0, 200))
+    return dataset
+
+def SortData(Dataset):
+# A faire 
+    if not Dataset:
+        return None
+    index = random.randint(0, len(Dataset) - 1)
+    return Dataset.pop(index)
+
 
 # Fonction principale
-
-
 def main():
     # Charger les villes et l'image
     load_cities("Villes_et_positions_dans_image.txt")
@@ -126,3 +158,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
